@@ -1,0 +1,74 @@
+[project]
+name = "llm-primitives"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=0.105.2",
+    "prompt-toolkit>=3.0.52",
+]
+
+[project.scripts]
+llm-primitives = "llm_primitives:main"
+# aichat = "llm_primitives.primitive_01_chatbot.cli:main"  # new: `aichat` CLI command
+# Shorter version, possible because we re-exported main from cli's package __init__.py
+aichat = "llm_primitives.primitive_01_chatbot:main"  # new: `aichat` CLI command
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"
+
+# Manually added section below
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+    "pyright>=1.1.380",
+    "pre-commit>=4.0.0",
+]
+
+# Ruff tool configuration
+###############################################################################################
+# Ruff organizes rules into categories with single-letter prefixes. The major ones:
+
+# E — pycodestyle errors (PEP 8 violations)
+# F — pyflakes (unused imports, undefined names, syntax issues)
+# I — isort (import sorting)
+# B — flake8-bugbear (common bugs and design issues)
+# UP — pyupgrade (use modern Python syntax)
+# RUF — ruff's own additional checks
+# N — naming conventions
+# D — docstring style (heavy; skip for learning repos)
+# ANN — type annotation requirements (heavy; skip for now)
+[tool.ruff]
+line-length = 100
+# Tells ruff which Python you're targeting so its upgrade suggestions are correct
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+#  Small thing but important: the formatter handles line length so the linter doesn't need to complain about it
+# otherwise you get duplicate warnings.
+ignore = ["E501"]   # line-too-long; formatter handles it
+
+# To override the format behaviour
+[tool.ruff.format]
+quote-style = "double"
+
+
+# Pytest tool configuration
+###############################################################################################
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Setting "auto" means async tests are auto-detected without needing the @pytest.mark.asyncio decorator everywhere
+asyncio_mode = "auto"
+
+
+# Pyright tool configuration
+###############################################################################################
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "basic" # "off", "basic", "standard", "strict". Default is "basic"

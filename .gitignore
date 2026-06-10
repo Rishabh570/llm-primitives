@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.pyright_cache/
+
+# Env
+.env
+.envrc.local
+
+# Eval outputs
+evals/results/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Notebooks (if used; better not to use)
+*.ipynb_checkpoints
