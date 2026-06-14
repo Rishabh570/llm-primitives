@@ -1,4 +1,5 @@
 from llm_primitives.primitive_01_chatbot.adapters.anthropic import AnthropicProvider
+from llm_primitives.primitive_01_chatbot.adapters.openrouter import OpenRouterProvider
 
 
 # LLMProvider is the base class that every concrete LLM provider needs to implement (eg. Anthropic, OpenRouter)
@@ -11,5 +12,4 @@ class LLMProvider:
 def select_client(model: str) -> LLMProvider:
     if model.startswith("claude-"):
         return AnthropicProvider(model)
-    # TODO: change to OpenRouter
-    return AnthropicProvider(model)
+    return OpenRouterProvider(model)
